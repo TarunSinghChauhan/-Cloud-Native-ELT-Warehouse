@@ -1,0 +1,17 @@
+name: dbt_schedule
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # 6am UTC
+
+jobs:
+  daily-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dbt
+        run: pip install dbt-snowflake && dbt deps
+      - name: Source Freshness
+        run: dbt source freshness
+      - name: Build Models
+        run: dbt build

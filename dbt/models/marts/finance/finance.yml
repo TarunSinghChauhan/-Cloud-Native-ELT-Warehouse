@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fct_mrr_movements
+    config:
+      contract:
+        enforced: true
+    meta:
+      owner: "Finance Data Team"
+      sla: "24h"
+    columns:
+      - name: customer_id
+        data_type: varchar
+      - name: month
+        data_type: timestamp_ntz
+      - name: movement_type
+        data_type: varchar
+      - name: new_mrr
+        data_type: float
+      - name: expansion_mrr
+        data_type: float
+      - name: contraction_mrr
+        data_type: float
+      - name: ending_mrr
+        data_type: float
+
+exposures:
+  - name: revenue_intelligence_dashboard
+    type: dashboard
+    maturity: high
+    url: https://metabase.yourcompany.com/dash/1
+    description: "Main MRR and Revenue dashboard for Execs"
+    owner:
+      name: Finance Team
+      email: finance-analytics@company.com
+    depends_on:
+      - ref('fct_mrr_movements')
+      - ref('dim_customers')

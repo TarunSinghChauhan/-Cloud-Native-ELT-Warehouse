@@ -1,0 +1,23 @@
+snowflake_profile:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: DATA_ENGINEER_ROLE
+      database: STAGING
+      warehouse: ETL_WH
+      schema: STAGING
+      threads: 4
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT_PROD') }}"
+      user: dbt_prod_user
+      private_key_path: /path/to/key.p8
+      role: DBT_PROD_ROLE
+      database: MARTS
+      warehouse: ANALYTICS_WH
+      schema: STAGING
+      threads: 8

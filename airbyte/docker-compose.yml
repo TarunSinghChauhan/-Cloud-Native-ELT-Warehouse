@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  airbyte-proxy:
+    image: airbyte/proxy:0.50.30
+    container_name: airbyte-proxy
+    networks:
+      - airbyte_internal
+    ports:
+      - "8000:8000"
+    environment:
+      - BASIC_AUTH_USERNAME=${BASIC_AUTH_USERNAME:-airbyte}
+      - BASIC_AUTH_PASSWORD=${BASIC_AUTH_PASSWORD:-password}
+
+  airbyte-server:
+    image: airbyte/server:0.50.30
+    container_name: airbyte-server
+    networks:
+      - airbyte_internal
+    environment:
+      - DATABASE_URL=jdbc:postgresql://db:5432/airbyte
+      - DATABASE_USER=airbyte
+      - DATABASE_PASSWORD=airbyte
+      - RUNTIME_ENVIRONMENT=DOCKER_COMPOSE
+
+  airbyte-db:
+    image: postgres:13-alpine
+    container_name: airbyte-db
+    networks:
+      - airbyte_internal
+    environment:
+      - POSTGRES_DB=airbyte
+      - POSTGRES_USER=airbyte
+      - POSTGRES_PASSWORD=airbyte
+    volumes:
+      - airbyte_db_data:/var/lib/postgresql/data
+
+  airbyte-webapp:
+    image: airbyte/webapp:0.50.30
+    container_name: airbyte-webapp
+    networks:
+      - airbyte_internal
+
+networks:
+  airbyte_internal:
+    driver: bridge
+
+volumes:
+  airbyte_db_data:

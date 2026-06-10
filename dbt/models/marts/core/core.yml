@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Curated dimension of customers, source of truth for account details."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: email
+        tests:
+          - not_null
+      - name: plan_tier
+        tests:
+          - accepted_values:
+              values: ['Starter', 'Growth', 'Enterprise']
+
+  - name: fct_mrr_movements
+    description: "Fact table for MRR movements and monthly status."
+    columns:
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: movement_type
+        tests:
+          - accepted_values:
+              values: ['New', 'Expansion', 'Contraction', 'Retained', 'Churn', 'Reactivated']
+      - name: ending_mrr
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0

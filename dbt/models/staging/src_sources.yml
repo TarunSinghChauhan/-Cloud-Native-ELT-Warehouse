@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: stripe
+    database: RAW
+    schema: STRIPE
+    tables:
+      - name: payments
+  - name: salesforce
+    database: RAW
+    schema: SALESFORCE
+    tables:
+      - name: opportunities
+  - name: product
+    database: RAW
+    schema: PRODUCT
+    tables:
+      - name: events
+  - name: amplitude
+    database: RAW
+    schema: AMPLITUDE
+    tables:
+      - name: events

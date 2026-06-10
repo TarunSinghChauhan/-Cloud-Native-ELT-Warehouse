@@ -1,0 +1,23 @@
+{
+  "name": "Snowflake Destination",
+  "destinationDefinitionId": "snowflake-destination-id",
+  "connectionConfiguration": {
+    "host": "your_account.snowflakecomputing.com",
+    "role": "AIRBYTE_ROLE",
+    "warehouse": "COMPUTE_WH",
+    "database": "RAW",
+    "schema": "PUBLIC",
+    "username": "AIRBYTE_USER",
+    "credentials": {
+      "auth_type": "username_password",
+      "password": "your_password"
+    },
+    "loading_method": {
+      "method": "S3 Staging",
+      "s3_bucket_name": "your-staging-bucket",
+      "s3_bucket_region": "us-east-1",
+      "access_key_id": "your-key",
+      "secret_access_key": "your-secret"
+    }
+  }
+}
